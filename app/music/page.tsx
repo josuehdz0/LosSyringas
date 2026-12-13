@@ -15,7 +15,9 @@ interface Release {
 const releases: Release[] = [
   {
     title: "Sueños",
-    presave: "https://show.co/HxN74Zo",
+    spotify: "https://open.spotify.com/track/53cu96Ck0DRinMpyfBS4ms",
+    appleMusic: "https://music.apple.com/us/album/sue%C3%B1os-live/6834015717?i=6834015719",
+    youtube: "https://www.youtube.com/watch?v=jY7Ee0mi_Qc",
   },
   {
     title: "This Song Is Not For You",
@@ -96,10 +98,13 @@ export default function Music() {
                               <SiApplemusic size={18} />
                             </a>
                           )}
-                          {youtube && (
+                          {youtube ? (
                             <a href={youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="text-[var(--black)]/30 hover:text-[#FF0000] transition-colors">
                               <FaYoutube size={18} />
                             </a>
+                          ) : (
+                            // Keep the column so icons line up with the other rows
+                            <span aria-hidden className="w-[18px]" />
                           )}
                         </div>
                       )}
